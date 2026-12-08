@@ -1,0 +1,36 @@
+# Project settings: one place for everything that affects results.
+# Code reads values from here instead of hard-coding them.
+
+seed: 42                      # fixed random seed, so runs are repeatable
+
+languages:
+  main: ml                    # Malayalam: full pipeline
+  replication: [hi, ta]       # Hindi and Tamil: replication (decided later)
+
+paths:
+  raw: data/raw               # downloads, never edited
+  processed: data/processed   # cleaned data, everything keyed by ID
+  romanized: data/romanized   # romanized query files, one per scheme
+  variants: data/variants     # varied romanizations for training
+  hand_typed: data/hand_typed # optional real-typing test set
+  results: results            # one file per phase, never overwritten
+  embeddings: embeddings      # saved vectors, keyed by ID
+
+datasets:
+  eval: ai4bharat/IndicMSMARCO          # test set (exact HF name confirmed in Step 2)
+  train_candidates:
+    - ai4bharat/MSMARCO-XI              # (verify in Step 3)
+    - ai4bharat/Indic-Rag-Suite
+
+models:
+  dense: [intfloat/multilingual-e5-small, intfloat/multilingual-e5-base,
+          intfloat/multilingual-e5-large, BAAI/bge-m3]
+  backbone: intfloat/multilingual-e5-base   # the model we fine-tune
+
+text:
+  normalization: NFC          # Unicode normalization + whitespace cleanup
+  max_query_tokens: 64        # starting values; finalized in Phase 1a
+  max_passage_tokens: 256
+
+corpus:
+  n_distractors: 10000        # source chosen and frozen in Phase 0, Step 9

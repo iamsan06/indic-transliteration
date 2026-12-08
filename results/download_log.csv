@@ -1,0 +1,5 @@
+repo_id,filename,size_mb,seconds
+ai4bharat/IndicMSMARCO,ml/train-00000-of-00001.parquet,1.06,0.3
+ai4bharat/MSMARCO-XI,train/maltrain.parquet,3802.17,0.3
+ai4bharat/MSMARCO-XI,validation/malval.parquet,470.73,357.8
+ai4bharat/Indic-Rag-Suite,data/ml_data.parquet,657.99,479.2

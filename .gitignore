@@ -1,0 +1,31 @@
+# Python environment (rebuilt from requirements.txt, not stored in git)
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Downloaded and generated data (re-downloadable or regenerable; too large for git)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/romanized/*
+!data/romanized/.gitkeep
+data/variants/*
+!data/variants/.gitkeep
+data/hand_typed/*
+!data/hand_typed/.gitkeep
+embeddings/*
+!embeddings/.gitkeep
+
+# Planning notes kept locally, not published
+*.md
+!README.md
+
+# Editor / OS clutter
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
